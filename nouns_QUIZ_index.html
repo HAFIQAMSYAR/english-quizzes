@@ -1,0 +1,1182 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering English Nouns: Mission Quiz</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas for certificate export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cyber: ['Orbitron', 'sans-serif'],
+                        sans: ['Poppins', 'sans-serif']
+                    },
+                    colors: {
+                        matrix: {
+                            dark: '#05080e',
+                            card: 'rgba(9, 15, 28, 0.75)',
+                            green: '#00ff66',
+                            greenGlow: 'rgba(0, 255, 102, 0.3)',
+                            blue: '#00f0ff',
+                            blueGlow: 'rgba(0, 240, 255, 0.3)',
+                            pink: '#ff007f',
+                            pinkGlow: 'rgba(255, 0, 127, 0.3)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glowing and Matrix Effects */
+        body {
+            background-color: #05080e;
+            overflow-x: hidden;
+        }
+        .neon-text-green {
+            text-shadow: 0 0 5px #00ff66, 0 0 10px #00ff66, 0 0 20px rgba(0,255,102,0.5);
+        }
+        .neon-text-blue {
+            text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px rgba(0,240,255,0.5);
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f, 0 0 20px rgba(255,0,127,0.5);
+        }
+        .neon-border-blue {
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.3), inset 0 0 8px rgba(0, 240, 255, 0.2);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+        }
+        .neon-border-green {
+            box-shadow: 0 0 8px rgba(0, 255, 102, 0.3), inset 0 0 8px rgba(0, 255, 102, 0.2);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 8px rgba(255, 0, 127, 0.3), inset 0 0 8px rgba(255, 0, 127, 0.2);
+            border: 1px solid rgba(255, 0, 127, 0.4);
+        }
+        .glass-panel {
+            background: rgba(9, 15, 28, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        /* Scanner scanline effect */
+        .scanline::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 240, 255, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05080e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f0ff;
+            border-radius: 3px;
+        }
+        /* Pulse Animation */
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .pulse-effect {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+        /* Glitch text effect on hover */
+        .glitch-hover:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px -1px #ff007f, -1px 2px #00f0ff; }
+            50% { text-shadow: -2px 2px #ff007f, 1px -1px #00f0ff; }
+            100% { text-shadow: 1px 1px #ff007f, -2px -2px #00f0ff; }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-100 min-h-screen relative flex flex-col justify-between selection:bg-matrix-blue selection:text-matrix-dark">
+
+    <!-- Digital Matrix Code Rain Background -->
+    <canvas id="matrixCanvas" class="fixed top-0 left-0 w-full h-full -z-10 opacity-30"></canvas>
+
+    <!-- Scanline overlay across entire screen -->
+    <div class="fixed inset-0 pointer-events-none scanline -z-5 opacity-40"></div>
+
+    <!-- Header Section -->
+    <header class="w-full py-4 px-6 border-b border-cyan-500/10 glass-panel flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-lg border border-matrix-blue flex items-center justify-center bg-cyan-950/30 text-matrix-blue">
+                <i class="fa-solid fa-brain-circuit text-lg animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="font-cyber text-sm md:text-base tracking-wider text-matrix-blue font-extrabold uppercase">
+                    SYSTEM: NOUN_MATRIX v2.5
+                </h1>
+                <p class="text-xs text-slate-400 font-mono">Learning Mission Quiz</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-matrix-green animate-ping"></span>
+            <span class="text-xs font-mono text-matrix-green uppercase font-semibold">SERVER_ONLINE</span>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8 z-20">
+        
+        <!-- 1. LOGIN / STUDENT ENTRY -->
+        <section id="loginScreen" class="w-full max-w-lg glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 flex flex-col justify-between">
+            <div class="text-center mb-6">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-pink-500/30 bg-pink-950/20 text-matrix-pink font-cyber text-xs tracking-widest uppercase mb-4">
+                    INITIALIZING LEARNING PORTAL
+                </div>
+                <h2 class="font-cyber text-2xl md:text-3xl font-black text-slate-100 tracking-tight leading-tight uppercase mb-2">
+                    Mastering English Nouns <span class="text-matrix-blue neon-text-blue block mt-1">Mission Quiz</span>
+                </h2>
+                <p class="text-sm text-slate-300 font-light mt-4">
+                    Unlock your digital agent file & initiate your grammar mission. Enter your information below.
+                </p>
+            </div>
+
+            <!-- Input Fields -->
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-xs font-cyber text-matrix-blue uppercase tracking-wider mb-2 font-semibold">
+                        <i class="fa-solid fa-user-ninja mr-1.5 text-xs text-matrix-blue"></i> Student Agent Name
+                    </label>
+                    <input type="text" id="studentNameInput" 
+                           placeholder="ENTER YOUR FULL NAME" 
+                           autocomplete="off"
+                           class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl focus:outline-none focus:border-matrix-blue text-slate-100 placeholder-slate-600 font-mono tracking-widest text-sm focus:ring-1 focus:ring-matrix-blue text-center transition-all uppercase">
+                </div>
+                <div>
+                    <label class="block text-xs font-cyber text-matrix-blue uppercase tracking-wider mb-2 font-semibold">
+                        <i class="fa-solid fa-school-flag mr-1.5 text-xs text-matrix-blue"></i> Class / Sector Designation
+                    </label>
+                    <input type="text" id="studentClassInput" 
+                           placeholder="E.G., YEAR 6 ALPHA" 
+                           autocomplete="off"
+                           class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl focus:outline-none focus:border-matrix-blue text-slate-100 placeholder-slate-600 font-mono tracking-widest text-sm focus:ring-1 focus:ring-matrix-blue text-center transition-all uppercase">
+                </div>
+            </div>
+
+            <!-- Lock and Unlock Alert Indicator -->
+            <div id="unlockAlert" class="mb-6 p-3 bg-slate-950/40 border border-slate-800 rounded-xl text-center">
+                <p class="text-xs font-mono text-slate-400">
+                    <i class="fa-solid fa-circle-exclamation mr-1 text-matrix-pink"></i> Fill in both data sectors to authorize enter.
+                </p>
+            </div>
+
+            <button id="enterPortalBtn" disabled
+                    class="w-full py-4 bg-slate-900 border border-slate-800 text-slate-500 font-cyber font-bold tracking-widest text-sm rounded-xl cursor-not-allowed transition-all uppercase">
+                <i class="fa-solid fa-lock mr-2"></i> Access Authorized Protocol
+            </button>
+        </section>
+
+        <!-- 2. MATRIX SCANNING SCREEN -->
+        <section id="scanningScreen" class="w-full max-w-lg glass-panel p-8 rounded-2xl border border-matrix-blue/30 shadow-2xl transition-all duration-500 hidden flex-col items-center justify-center text-center">
+            <div class="relative w-24 h-24 mb-6">
+                <!-- Circular Scanner effect -->
+                <div class="absolute inset-0 rounded-full border-4 border-t-matrix-blue border-r-transparent border-b-matrix-blue border-l-transparent animate-spin"></div>
+                <div class="absolute inset-2 rounded-full border border-dashed border-matrix-pink animate-pulse"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-matrix-blue">
+                    <i class="fa-solid fa-fingerprint text-4xl"></i>
+                </div>
+            </div>
+            
+            <h3 class="font-cyber text-xl font-bold tracking-wider text-matrix-blue uppercase mb-4">
+                AUTHENTICATING AGENT...
+            </h3>
+            
+            <!-- Typing Logs Container -->
+            <div class="w-full bg-slate-950/90 border border-slate-800 rounded-xl p-4 font-mono text-left text-xs space-y-2 h-44 overflow-y-auto mb-6 leading-relaxed">
+                <div id="logLine1" class="text-slate-400"></div>
+                <div id="logLine2" class="text-matrix-blue font-bold"></div>
+                <div id="logLine3" class="text-matrix-blue font-bold"></div>
+                <div id="logLine4" class="text-matrix-green"></div>
+                <div id="logLine5" class="text-matrix-pink font-semibold"></div>
+            </div>
+
+            <!-- Big Countdown Display -->
+            <div class="h-20 flex items-center justify-center">
+                <div id="countdownNumber" class="text-5xl font-cyber font-black text-matrix-pink neon-text-pink hidden scale-0 transition-all duration-300">
+                    3
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PRE-QUIZ WELCOME & INSTRUCTIONS INITIATION -->
+        <section id="preQuizScreen" class="w-full max-w-2xl glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 hidden">
+            <div class="text-center mb-6">
+                <div class="inline-block px-4 py-1 rounded-full border border-matrix-green/30 bg-matrix-greenGlow/10 text-matrix-green font-cyber text-xs tracking-widest uppercase mb-4">
+                    PROFILE SUCCESSFULLY MATCHED
+                </div>
+                <h2 class="font-cyber text-2xl md:text-3xl font-black text-slate-100 uppercase">
+                    Welcome, Agent <span id="agentNamePlaceholder" class="text-matrix-blue neon-text-blue block mt-1">GUEST</span>!
+                </h2>
+                <p class="text-sm font-mono text-slate-400 mt-2">Class Sector: <span id="agentClassPlaceholder" class="text-matrix-green font-bold">ALPHA</span></p>
+            </div>
+
+            <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 mb-6 text-center space-y-4">
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    Your customized grammar training simulation is compiled and fully prepared. 
+                </p>
+                <div class="grid grid-cols-3 gap-2 py-2">
+                    <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
+                        <p class="text-xs text-slate-400 block uppercase font-cyber mb-1">Target</p>
+                        <p class="text-lg font-cyber font-bold text-matrix-blue">10 Qs</p>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
+                        <p class="text-xs text-slate-400 block uppercase font-cyber mb-1">Passmark</p>
+                        <p class="text-lg font-cyber font-bold text-matrix-green">8/10</p>
+                    </div>
+                    <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-lg">
+                        <p class="text-xs text-slate-400 block uppercase font-cyber mb-1">Reward</p>
+                        <p class="text-lg font-cyber font-bold text-matrix-pink">E-Cert</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="readInstructionsBtn"
+                    class="w-full py-4 bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white font-cyber font-extrabold tracking-widest text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-cyan-900/30 glow-hover">
+                <i class="fa-solid fa-terminal mr-2"></i> INITIATE MISSION & BRIEFING
+            </button>
+        </section>
+
+        <!-- 4. INSTRUCTION MODAL & COGNITIVE NOTES SECTION -->
+        <section id="instructionsScreen" class="w-full max-w-3xl glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 hidden flex-col">
+            <div class="flex items-center justify-between border-b border-cyan-500/10 pb-4 mb-5">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-microchip text-matrix-blue text-xl"></i>
+                    <h3 class="font-cyber font-bold tracking-wider text-matrix-blue text-sm md:text-base uppercase">MISSION INSTRUCTIONS & TRAINING CODEX</h3>
+                </div>
+                <span class="text-xs font-mono text-matrix-pink font-bold">SECURE_DOC_v09</span>
+            </div>
+
+            <!-- Instruction Guidelines Alert -->
+            <div class="bg-gradient-to-r from-slate-950 to-cyan-950/40 border-l-4 border-matrix-blue p-4 rounded-r-xl mb-5 space-y-2">
+                <h4 class="text-xs font-cyber tracking-wider uppercase text-matrix-blue font-bold">OPERATIONAL DIRECTIVES:</h4>
+                <ul class="text-xs md:text-sm text-slate-300 space-y-1.5 pl-4 list-decimal leading-relaxed">
+                    <li>Analyze the quick-reference grammar database (Codex Notes) compiled below.</li>
+                    <li>Initiate the simulation consisting of exactly <span class="text-matrix-pink font-bold">10 evaluation nodes</span>.</li>
+                    <li>Secure a minimal accuracy reading of <span class="text-matrix-green font-bold">80% (8/10 correctly decrypted answers)</span> to generate your personalized secure achievement credentials (E-Certificate).</li>
+                    <li>Each node has only 1 distinct valid key. Make your tactical choices carefully!</li>
+                </ul>
+            </div>
+
+            <!-- QUICK NOTES DIRECT FROM UPLOADED SYLLABUS -->
+            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-5 mb-6 max-h-[25rem] overflow-y-auto space-y-6">
+                
+                <div class="text-center border-b border-slate-800 pb-3">
+                    <h4 class="font-cyber text-sm tracking-widest text-matrix-green uppercase font-black">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> Training Codex: English Nouns Summary
+                    </h4>
+                    <p class="text-[11px] text-slate-400 mt-1">Review this visual grammar layout before executing your simulation.</p>
+                </div>
+
+                <!-- Concept 1: What is a Noun? -->
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-matrix-blue"></span>
+                        <h5 class="font-cyber text-xs tracking-wider uppercase text-matrix-blue font-bold">1. What is a Noun?</h5>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed pl-3">
+                        Nouns are the fundamental building blocks of language. They are labels we use to identify <strong class="text-white">People</strong>, <strong class="text-white">Places</strong>, <strong class="text-white">Things</strong>, and <strong class="text-white">Ideas</strong>. If you can talk about it, point to it, or experience it, it's a noun.
+                    </p>
+                </div>
+
+                <!-- Concept 2: Common vs Proper -->
+                <div class="space-y-2 border-t border-slate-900 pt-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-matrix-blue"></span>
+                        <h5 class="font-cyber text-xs tracking-wider uppercase text-matrix-blue font-bold">2. Common vs. Proper Nouns</h5>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 mt-2">
+                        <div class="bg-slate-900/40 p-3 rounded-lg border border-slate-800/80">
+                            <span class="text-xs font-mono font-bold text-matrix-pink block mb-1">COMMON NOUNS</span>
+                            <p class="text-xs text-slate-300">General names for things. No capital letter unless starting a sentence. <br><em class="text-slate-400">Ex: city, restaurant, brand, boy.</em></p>
+                        </div>
+                        <div class="bg-slate-900/40 p-3 rounded-lg border border-slate-800/80">
+                            <span class="text-xs font-mono font-bold text-matrix-green block mb-1">PROPER NOUNS</span>
+                            <p class="text-xs text-slate-300">Specific individual names of people, brands, or places. Always capitalized. <br><em class="text-slate-400">Ex: London, Nike, John, Malaysia.</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concept 3: Countable vs Uncountable -->
+                <div class="space-y-2 border-t border-slate-900 pt-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-matrix-blue"></span>
+                        <h5 class="font-cyber text-xs tracking-wider uppercase text-matrix-blue font-bold">3. Countable vs. Uncountable Nouns</h5>
+                    </div>
+                    <div class="overflow-x-auto pl-3">
+                        <table class="w-full text-left text-xs text-slate-300 border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-matrix-blue font-mono">
+                                    <th class="py-2 pr-2">Feature</th>
+                                    <th class="py-2 px-2">Countable Nouns</th>
+                                    <th class="py-2 pl-2">Uncountable Nouns</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-900">
+                                <tr>
+                                    <td class="py-2 pr-2 font-semibold">Definition</td>
+                                    <td class="py-2 px-2">Individual units you can count.</td>
+                                    <td class="py-2 pl-2">Masses, liquids, or abstract concepts.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-2 font-semibold">Plural Form</td>
+                                    <td class="py-2 px-2 text-matrix-green">Yes (add -s, -es, -ies).</td>
+                                    <td class="py-2 pl-2 text-matrix-pink">No plural forms allowed.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-2 font-semibold">Articles</td>
+                                    <td class="py-2 px-2">A / An / The</td>
+                                    <td class="py-2 pl-2">Some / The (No "A / An")</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-2 font-semibold">Examples</td>
+                                    <td class="py-2 px-2 italic text-slate-400">Book, Apple, Student, Car</td>
+                                    <td class="py-2 pl-2 italic text-slate-400">Water, Rice, Money, Air</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Concept 4: Concrete vs Abstract -->
+                <div class="space-y-2 border-t border-slate-900 pt-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-matrix-blue"></span>
+                        <h5 class="font-cyber text-xs tracking-wider uppercase text-matrix-blue font-bold">4. Concrete vs. Abstract Nouns</h5>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-3 mt-2">
+                        <div class="bg-slate-900/40 p-3 rounded-lg border border-slate-800/80">
+                            <span class="text-xs font-mono font-bold text-matrix-pink block mb-1">CONCRETE NOUNS</span>
+                            <p class="text-xs text-slate-300">Physical elements you can experience using your five core senses (see, touch, hear, smell, taste). <br><em class="text-slate-400">Ex: Pizza, Desk, Music, Laptop.</em></p>
+                        </div>
+                        <div class="bg-slate-900/40 p-3 rounded-lg border border-slate-800/80">
+                            <span class="text-xs font-mono font-bold text-matrix-green block mb-1">ABSTRACT NOUNS</span>
+                            <p class="text-xs text-slate-300">Intangible ideas, emotions, states, or qualities. Real, but physically untouchable. <br><em class="text-slate-400">Ex: Love, Time, Honesty, Courage.</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concept 5: Pluralization Rules -->
+                <div class="space-y-2 border-t border-slate-900 pt-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-matrix-blue"></span>
+                        <h5 class="font-cyber text-xs tracking-wider uppercase text-matrix-blue font-bold">5. Pluralization Guidelines</h5>
+                    </div>
+                    <ul class="text-xs text-slate-300 space-y-2 pl-6 list-disc leading-relaxed">
+                        <li><strong class="text-white">Standard:</strong> Append <code class="text-matrix-blue">-s</code> to ending (e.g., <code class="text-slate-400">cup -> cups</code>).</li>
+                        <li><strong class="text-white">Endings in -ch, -sh, -s, -x:</strong> Append <code class="text-matrix-blue">-es</code> (e.g., <code class="text-slate-400">box -> boxes</code>).</li>
+                        <li><strong class="text-white">Endings in -y:</strong> Drop <code class="text-matrix-blue">-y</code> and append <code class="text-matrix-blue">-ies</code> (e.g., <code class="text-slate-400">baby -> babies</code>).</li>
+                        <li><strong class="text-white">Irregular Nouns:</strong> Morph completely (e.g., <code class="text-slate-400">child -> children</code>, <code class="text-slate-400">tooth -> teeth</code>).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button id="startQuizBtn"
+                    class="w-full py-4 bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-500 hover:to-emerald-600 text-white font-cyber font-extrabold tracking-widest text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-green-900/30 glow-hover uppercase">
+                <i class="fa-solid fa-play mr-2"></i> Launch Quiz Simulation Now
+            </button>
+        </section>
+
+        <!-- 5. ACTIVE KUIZ SIMULATION SECTION -->
+        <section id="quizScreen" class="w-full max-w-2xl glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 hidden flex-col">
+            <!-- Progress Details -->
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center space-x-2">
+                    <span class="px-2 py-1 bg-cyan-950/40 border border-cyan-500/30 rounded text-xs font-mono text-matrix-blue tracking-wide" id="questionCounter">
+                        QUESTION 1 OF 10
+                    </span>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs font-mono text-slate-400 block" id="progressPercent">10% COMPLETED</span>
+                </div>
+            </div>
+
+            <!-- Modern Progress Bar -->
+            <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden mb-6 border border-slate-800">
+                <div id="quizProgressBar" class="h-full bg-gradient-to-r from-matrix-blue to-matrix-green transition-all duration-500" style="width: 10%;"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-5 md:p-6 mb-6">
+                <span class="text-xs font-cyber text-matrix-pink uppercase tracking-widest block mb-2 font-bold"><i class="fa-solid fa-circle-nodes mr-1.5"></i> ACTIVE QUESTION DATABASE NODE</span>
+                <p id="questionText" class="text-base md:text-lg text-slate-100 font-semibold leading-relaxed font-cyber">
+                    Which of the following is a proper noun?
+                </p>
+            </div>
+
+            <!-- Answer Options Layout -->
+            <div class="space-y-3 mb-6" id="optionsContainer">
+                <!-- Dynamically Rendered Option Cards -->
+                <button onclick="selectOption(0)" class="w-full text-left px-5 py-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900 hover:border-matrix-blue/50 text-slate-200 transition-all duration-200 flex items-center justify-between text-sm group">
+                    <span>A) Loading Option...</span>
+                    <span class="w-5 h-5 rounded-full border border-slate-700 group-hover:border-matrix-blue flex items-center justify-center text-xs text-transparent">✓</span>
+                </button>
+            </div>
+
+            <!-- Navigation Button Container -->
+            <div class="flex justify-end mt-4">
+                <button id="nextQuestionBtn" disabled
+                        class="px-8 py-3.5 bg-slate-800 text-slate-500 border border-slate-700/50 cursor-not-allowed font-cyber font-bold tracking-widest text-xs uppercase rounded-xl transition-all duration-300">
+                    Next System Node <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. RESULT OUTCOME REPORT -->
+        <section id="resultScreen" class="w-full max-w-xl glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 hidden flex-col items-center justify-center text-center">
+            <div class="mb-5 relative">
+                <!-- Glow Icon Circle -->
+                <div id="resultIconContainer" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl mb-4">
+                    <i id="resultIcon" class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 id="resultTitle" class="font-cyber text-2xl md:text-3xl font-black uppercase tracking-tight">
+                    MISSION COMPLETE!
+                </h3>
+                <p id="resultSubtitle" class="text-xs font-mono text-slate-400 mt-1 uppercase">Evaluation Record Logged</p>
+            </div>
+
+            <!-- Agent Identity Brief -->
+            <div class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-4 mb-6 text-left font-mono text-xs space-y-1.5 leading-relaxed">
+                <div><span class="text-slate-500 uppercase">Agent Identity :</span> <span id="resAgentName" class="text-slate-100 font-bold">GUEST</span></div>
+                <div><span class="text-slate-500 uppercase">Sector / Class :</span> <span id="resAgentClass" class="text-slate-100 font-bold">ALPHA</span></div>
+                <div><span class="text-slate-500 uppercase">Calibration Date :</span> <span id="resCurrentDate" class="text-slate-100 font-bold">2026-05-25</span></div>
+                <div class="border-t border-slate-900 my-2 pt-2 flex justify-between items-center">
+                    <span class="text-slate-400 uppercase font-cyber font-bold">ACCURACY REGISTERED:</span>
+                    <span id="resScoreBadge" class="text-sm px-3 py-1 bg-cyan-950/50 border border-cyan-500/30 text-matrix-blue rounded-full font-cyber font-black">
+                        10/10 Correct
+                    </span>
+                </div>
+            </div>
+
+            <!-- Score Big Circular Meter -->
+            <div class="relative w-40 h-40 mb-6 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90">
+                    <circle cx="80" cy="80" r="68" stroke="currentColor" class="text-slate-900" stroke-width="8" fill="transparent"/>
+                    <circle id="scoreProgressCircle" cx="80" cy="80" r="68" stroke="currentColor" class="text-matrix-blue" stroke-width="8" fill="transparent"
+                            stroke-dasharray="427" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-1000"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span class="text-xs font-cyber text-slate-400 tracking-wider uppercase">Your Score</span>
+                    <span id="scoreTextBig" class="text-4xl font-cyber font-black text-slate-100">10/10</span>
+                </div>
+            </div>
+
+            <p id="resultMessage" class="text-sm text-slate-300 leading-relaxed mb-6 max-w-md">
+                Excellent performance, Agent! Your mastery of English nouns is secure. You have fully unlocked your encrypted achievement credentials.
+            </p>
+
+            <!-- Dynamic Decision Button -->
+            <div class="w-full space-y-3" id="resultBtnContainer">
+                <button id="rewardBtn" 
+                        class="w-full py-4 bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-cyber font-bold tracking-widest text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-pink-900/30 glow-hover uppercase">
+                    <i class="fa-solid fa-award mr-2"></i> Generate My Certificate
+                </button>
+                <button id="retryBtn" 
+                        class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 font-cyber font-bold tracking-widest text-sm rounded-xl transition-all duration-300 uppercase">
+                    <i class="fa-solid fa-rotate-left mr-2"></i> Reboot Simulation
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. SECURE DIGITAL E-CERTIFICATE DISPLAY & GENERATION -->
+        <section id="certDisplayScreen" class="w-full max-w-4xl glass-panel p-6 md:p-8 rounded-2xl border border-cyan-500/20 shadow-2xl transition-all duration-500 hidden flex-col items-center justify-center">
+            
+            <div class="text-center mb-6">
+                <div class="inline-block px-4 py-1 rounded-full border border-pink-500/30 bg-pink-950/20 text-matrix-pink font-cyber text-xs tracking-widest uppercase mb-3">
+                    CREDENTIAL GENERATOR UNLOCKED
+                </div>
+                <h3 class="font-cyber text-2xl font-black text-slate-100 uppercase">YOUR ACHIEVER CERTIFICATE</h3>
+                <p class="text-xs text-slate-400 mt-1">Review your generated secure credentials. Click the download trigger below to store.</p>
+            </div>
+
+            <!-- RAW CERTIFICATE FRAME (CAPTURED BY HTML2CANVAS) -->
+            <!-- Wrapped in an overflow horizontal container for extreme mobile responsiveness -->
+            <div class="w-full overflow-x-auto pb-4 flex justify-center mb-6">
+                <!-- Keep exact 800px layout width inside capturing block -->
+                <div id="achievementCertBlock" class="w-[800px] h-[560px] relative bg-[#090f1d] border-4 border-double border-matrix-blue p-8 flex flex-col justify-between items-center text-center overflow-hidden shrink-0" style="box-shadow: 0 0 25px rgba(0, 240, 255, 0.2), inset 0 0 20px rgba(0, 240, 255, 0.1);">
+                    
+                    <!-- Cyber Decorative Layout Lines inside Capturable Cert -->
+                    <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-matrix-blue"></div>
+                    <div class="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-matrix-blue"></div>
+                    <div class="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-matrix-blue"></div>
+                    <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-matrix-blue"></div>
+                    
+                    <!-- Top Cert Header -->
+                    <div class="mt-4">
+                        <p class="font-cyber text-xs text-matrix-blue tracking-widest uppercase mb-1">CYBER EDUCATION UNIT & PDPS COGNITIVE SECURE NETWORK</p>
+                        <h4 class="font-cyber text-3xl font-black text-slate-100 tracking-wider uppercase" style="text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);">
+                            CERTIFICATE OF ACHIEVEMENT
+                        </h4>
+                        <div class="w-48 h-0.5 bg-gradient-to-r from-transparent via-matrix-blue to-transparent mx-auto mt-2"></div>
+                    </div>
+
+                    <!-- Certification presentation Statement -->
+                    <div class="my-6 space-y-4">
+                        <p class="text-xs text-slate-400 font-mono italic">This secure digital credential of mastery is honorably awarded to:</p>
+                        <h2 id="certStudentName" class="font-cyber text-4xl font-extrabold text-matrix-green uppercase tracking-wide" style="text-shadow: 0 0 15px rgba(0, 255, 102, 0.4);">
+                            AGENT JOHN DOE
+                        </h2>
+                        <div class="w-80 h-[1px] bg-slate-800 mx-auto"></div>
+                        <p class="text-xs text-slate-400 leading-relaxed font-sans max-w-lg mx-auto">
+                            for demonstrating exceptional vocabulary and grammatical processing accuracy in successfully completing the evaluation simulation of
+                        </p>
+                        <h3 class="font-cyber text-lg font-bold text-matrix-pink uppercase tracking-widest mt-1">
+                            MASTERING ENGLISH NOUNS MODULE
+                        </h3>
+                    </div>
+
+                    <!-- Certificate Metadata Footer Rows -->
+                    <div class="w-full px-6 flex justify-between items-end mb-4">
+                        <div class="text-left space-y-1">
+                            <p class="text-[10px] text-slate-500 font-mono">SECTOR / CLASS:</p>
+                            <p id="certStudentClass" class="text-sm font-cyber text-slate-100 uppercase tracking-widest font-semibold">ALPHA SIX</p>
+                        </div>
+                        
+                        <!-- Premium Badge design -->
+                        <div class="relative w-20 h-20 flex items-center justify-center">
+                            <div class="absolute inset-0 rounded-full border border-dashed border-matrix-blue animate-spin" style="animation-duration: 12s;"></div>
+                            <div class="absolute inset-1.5 rounded-full border border-double border-matrix-pink"></div>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <i class="fa-solid fa-circle-check text-matrix-green text-sm mb-0.5"></i>
+                                <span class="text-[8px] font-cyber text-slate-300 uppercase tracking-widest">VERIFIED</span>
+                            </div>
+                        </div>
+
+                        <div class="text-right space-y-1">
+                            <p class="text-[10px] text-slate-500 font-mono">ACCURACY LEVEL:</p>
+                            <p id="certStudentScore" class="text-sm font-cyber text-matrix-green tracking-wider font-extrabold">9 / 10 COGNITIVE UNITS</p>
+                        </div>
+                    </div>
+
+                    <!-- Signature & Validations -->
+                    <div class="w-full border-t border-slate-900/60 pt-4 flex justify-between items-center text-[10px] text-slate-500 font-mono px-4">
+                        <span>CALIBRATION DATE: <strong id="certDateString" class="text-slate-300">2026-05-25</strong></span>
+                        <span class="text-matrix-blue font-bold">SECURE PORTAL ID: #98X-M192</span>
+                        <span>VALIDATOR: <strong class="text-slate-300">TEACHER VIRONICA</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Gen Action Buttons -->
+            <div class="w-full max-w-md space-y-3">
+                <button id="downloadCertBtn"
+                        class="w-full py-4 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-cyber font-bold tracking-widest text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-emerald-900/30 glow-hover uppercase">
+                    <i class="fa-solid fa-cloud-arrow-down mr-2"></i> Download Certificate as PNG
+                </button>
+                <div class="flex space-x-3">
+                    <button id="certReturnToMenuBtn"
+                            class="flex-1 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 font-cyber font-bold tracking-widest text-xs rounded-xl transition-all uppercase">
+                        <i class="fa-solid fa-chart-line mr-2"></i> View Results
+                    </button>
+                    <button id="certRestartQuizBtn"
+                            class="flex-1 py-3 bg-slate-900 hover:bg-slate-800 text-matrix-pink border border-slate-800 hover:border-slate-700 font-cyber font-bold tracking-widest text-xs rounded-xl transition-all uppercase">
+                        <i class="fa-solid fa-power-off mr-2"></i> Reset Mission
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="w-full py-4 px-6 border-t border-cyan-500/10 text-center text-[10px] text-slate-500 font-mono z-20">
+        <p>&copy; 2026 Mastering English Nouns Portal. All encryption networks operational. Authorized PdP simulator.</p>
+    </footer>
+
+    <!-- JavaScript Core Simulation Engine -->
+    <script>
+        // Global variables holding simulation data
+        let agentName = "";
+        let agentClass = "";
+        let currentQuestionIndex = 0;
+        let selectedOptionIndex = null;
+        let finalScore = 0;
+        let studentAnswers = []; // records selected indexes
+
+        // 10 Targeted Objective Questions compiled based directly on pdf notes
+        const quizQuestions = [
+            {
+                question: "Which of the following is categorized specifically as a Proper Noun?",
+                options: [
+                    "A) city",
+                    "B) London",
+                    "C) restaurant",
+                    "D) country"
+                ],
+                correctIndex: 1, // London is a proper capitalized noun
+                explanation: "Proper Nouns refer to specific names of places, brands, or individuals and must always start with a capital letter."
+            },
+            {
+                question: "Identify the Uncountable Noun from the option list below:",
+                options: [
+                    "A) car",
+                    "B) student",
+                    "C) water",
+                    "D) apple"
+                ],
+                correctIndex: 2, // water is uncountable liquid
+                explanation: "Water is a liquid mass and cannot be counted as individual units. Therefore, it is uncountable."
+            },
+            {
+                question: "Which of these nouns represents an Abstract concept that cannot be physically touched?",
+                options: [
+                    "A) Honesty",
+                    "B) Pizza",
+                    "C) Desk",
+                    "D) Laptop"
+                ],
+                correctIndex: 0, // Honesty is an abstract idea
+                explanation: "Honesty is an intangible quality or emotion. You cannot physically touch, see, or hear it, making it abstract."
+            },
+            {
+                question: "Following standard grammatical guidelines, which noun requires adding '-es' to form its plural?",
+                options: [
+                    "A) cup",
+                    "B) baby",
+                    "C) box",
+                    "D) tooth"
+                ],
+                correctIndex: 2, // box -> boxes
+                explanation: "According to spelling guidelines, nouns ending with -ch, -sh, -s, or -x append '-es' to become plural (box -> boxes)."
+            },
+            {
+                question: "What is the correct plural spelling for the noun 'baby'?",
+                options: [
+                    "A) babys",
+                    "B) babyes",
+                    "C) babise",
+                    "D) babies"
+                ],
+                correctIndex: 3, // babies (drop y, add ies)
+                explanation: "Nouns ending in -y preceded by a consonant drop the 'y' and substitute with '-ies'."
+            },
+            {
+                question: "Which option contains a completely Irregular plural noun form that changes its structure?",
+                options: [
+                    "A) children",
+                    "B) boxes",
+                    "C) apples",
+                    "D) cups"
+                ],
+                correctIndex: 0, // child -> children
+                explanation: "The word 'children' is an irregular plural form because it doesn't follow standard rules of adding -s or -es."
+            },
+            {
+                question: "Uncountable nouns are generally preceded by which set of articles or quantifiers?",
+                options: [
+                    "A) Only the indefinite article 'a' or 'an'",
+                    "B) Some, The, or no article at all",
+                    "C) Always must end with plural '-es'",
+                    "D) Many or numerical count units"
+                ],
+                correctIndex: 1, // Some / The / No a/an
+                explanation: "Uncountable nouns do not use standard singular count markers like 'a' or 'an'. Instead, they couple with words like 'some', 'the', or are used alone."
+            },
+            {
+                question: "Nouns referencing physical objects experienced with the five senses (touch, see, hear) are defined as:",
+                options: [
+                    "A) Abstract Nouns",
+                    "B) Uncountable Nouns",
+                    "C) Concrete Nouns",
+                    "D) Proper Nouns only"
+                ],
+                correctIndex: 2, // Concrete Nouns
+                explanation: "Concrete nouns identify physical elements which are detectable using our human physical senses."
+            },
+            {
+                question: "Why are nouns considered the fundamental 'building blocks of language'?",
+                options: [
+                    "A) They represent action words of movement",
+                    "B) They are labels used to identify people, places, things, and ideas",
+                    "C) They exist only to modify active verbs",
+                    "D) They are always written with capital letters"
+                ],
+                correctIndex: 1, // basic definition
+                explanation: "Nouns act as naming words (labels) to establish references for people, locations, physical objects, and conceptual ideas."
+            },
+            {
+                question: "Which grammatical condition is mandatory when registering a Proper Noun in a sentence?",
+                options: [
+                    "A) It must always begin with a Capital Letter",
+                    "B) It must never exist in singular forms",
+                    "C) It cannot refer to any physical location",
+                    "D) It must always terminate with a '-y' suffix"
+                ],
+                correctIndex: 0, // Capital letter rule
+                explanation: "Proper nouns pinpoint precise individual entities and require capital letters regardless of their sentence position."
+            }
+        ];
+
+        // Canvas Matrix Rain Effect Logic
+        const canvas = document.getElementById("matrixCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%+=-*[]{}/";
+        const fontSize = 14;
+        const columns = Math.floor(width / fontSize);
+
+        const rainDrops = [];
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = Math.random() * -100; // staggered offset starts
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(5, 8, 14, 0.08)";
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = "#00ff66";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+
+        // Handle canvas resize smoothly
+        window.addEventListener("resize", () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Trigger loop on document complete load
+        window.onload = function() {
+            setInterval(drawMatrix, 35);
+        };
+
+        // --- SCREEN ROUTING MANAGER ---
+        const screens = {
+            login: document.getElementById("loginScreen"),
+            scanning: document.getElementById("scanningScreen"),
+            preQuiz: document.getElementById("preQuizScreen"),
+            instructions: document.getElementById("instructionsScreen"),
+            quiz: document.getElementById("quizScreen"),
+            result: document.getElementById("resultScreen"),
+            cert: document.getElementById("certDisplayScreen")
+        };
+
+        function showScreen(screenKey) {
+            Object.keys(screens).forEach(key => {
+                if (key === screenKey) {
+                    screens[key].classList.remove("hidden");
+                    screens[key].classList.add("flex");
+                } else {
+                    screens[key].classList.add("hidden");
+                    screens[key].classList.remove("flex");
+                }
+            });
+        }
+
+        // --- PHASE 1: LOGIN VALIDATION & INTERACTIVE HOOKS ---
+        const nameInput = document.getElementById("studentNameInput");
+        const classInput = document.getElementById("studentClassInput");
+        const enterBtn = document.getElementById("enterPortalBtn");
+        const unlockAlert = document.getElementById("unlockAlert");
+
+        function validateInputs() {
+            const rawName = nameInput.value.trim();
+            const rawClass = classInput.value.trim();
+            
+            // Auto uppercase conversion during typing
+            nameInput.value = nameInput.value.toUpperCase();
+            classInput.value = classInput.value.toUpperCase();
+
+            if (rawName.length >= 3 && rawClass.length >= 2) {
+                enterBtn.removeAttribute("disabled");
+                enterBtn.className = "w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black tracking-widest text-sm rounded-xl cursor-pointer transition-all duration-300 transform active:scale-95 shadow-lg shadow-cyan-500/20 uppercase neon-text-blue";
+                enterBtn.innerHTML = "<i class='fa-solid fa-lock-open mr-2'></i> Access Authorized Protocol";
+                unlockAlert.className = "mb-6 p-3 bg-cyan-950/20 border border-matrix-blue rounded-xl text-center neon-border-blue";
+                unlockAlert.innerHTML = `<p class='text-xs font-mono text-matrix-blue'><i class='fa-solid fa-unlock-keyhole mr-1 animate-bounce text-matrix-blue'></i> Agent authentication key complete! Ready to compile.</p>`;
+            } else {
+                enterBtn.setAttribute("disabled", "true");
+                enterBtn.className = "w-full py-4 bg-slate-900 border border-slate-800 text-slate-500 font-cyber font-bold tracking-widest text-sm rounded-xl cursor-not-allowed transition-all uppercase";
+                enterBtn.innerHTML = "<i class='fa-solid fa-lock mr-2'></i> Access Authorized Protocol";
+                unlockAlert.className = "mb-6 p-3 bg-slate-950/40 border border-slate-800 rounded-xl text-center";
+                unlockAlert.innerHTML = `<p class="text-xs font-mono text-slate-400"><i class="fa-solid fa-circle-exclamation mr-1 text-matrix-pink"></i> Fill in both data sectors to authorize enter.</p>`;
+            }
+        }
+
+        nameInput.addEventListener("input", validateInputs);
+        classInput.addEventListener("input", validateInputs);
+
+        // Transition from Login to Scanning Animation Screen
+        enterBtn.addEventListener("click", () => {
+            if (enterBtn.hasAttribute("disabled")) return;
+            agentName = nameInput.value.trim().toUpperCase();
+            agentClass = classInput.value.trim().toUpperCase();
+            
+            // Populate future profile references
+            document.getElementById("agentNamePlaceholder").innerText = agentName;
+            document.getElementById("agentClassPlaceholder").innerText = agentClass;
+            document.getElementById("resAgentName").innerText = agentName;
+            document.getElementById("resAgentClass").innerText = agentClass;
+
+            showScreen("scanning");
+            startScanningSequence();
+        });
+
+        // --- PHASE 2: SCANNING & PORTAL READY SEQUENCE ---
+        function startScanningSequence() {
+            const logs = [
+                { id: "logLine1", text: "Mengimbas profil murid..." },
+                { id: "logLine2", text: `NAMA DIKESAN: ${agentName}` },
+                { id: "logLine3", text: `KELAS DIKESAN: ${agentClass}` },
+                { id: "logLine4", text: "Akses dibenarkan. Sistem sedia." },
+                { id: "logLine5", text: "Membawa anda ke misi kuiz..." }
+            ];
+
+            // Clean log placeholders
+            logs.forEach(log => {
+                document.getElementById(log.id).innerText = "";
+            });
+
+            let logIndex = 0;
+            
+            function printNextLog() {
+                if (logIndex < logs.length) {
+                    const currentLog = logs[logIndex];
+                    let charIndex = 0;
+                    const el = document.getElementById(currentLog.id);
+                    
+                    const typer = setInterval(() => {
+                        el.innerText += currentLog.text.charAt(charIndex);
+                        charIndex++;
+                        if (charIndex >= currentLog.text.length) {
+                            clearInterval(typer);
+                            logIndex++;
+                            setTimeout(printNextLog, 400); // interval pause before typing next line
+                        }
+                    }, 20);
+                } else {
+                    // Logs complete, launch countdown
+                    setTimeout(triggerCountdown, 600);
+                }
+            }
+
+            printNextLog();
+        }
+
+        function triggerCountdown() {
+            const countdownEl = document.getElementById("countdownNumber");
+            countdownEl.classList.remove("hidden");
+            countdownEl.classList.add("scale-100");
+            
+            let count = 3;
+            countdownEl.innerText = count;
+
+            const countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.innerText = count;
+                    // Mini scaling animation punch
+                    countdownEl.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        countdownEl.style.transform = 'scale(1)';
+                    }, 150);
+                } else {
+                    clearInterval(countdownInterval);
+                    countdownEl.innerText = "ACCESSING";
+                    countdownEl.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        showScreen("preQuiz");
+                    }, 800);
+                }
+            }, 1000);
+        }
+
+        // --- PHASE 3: PRE-QUIZ ACCESS TO DETAILED STUDY INSTRUCTIONS ---
+        document.getElementById("readInstructionsBtn").addEventListener("click", () => {
+            showScreen("instructions");
+        });
+
+        // --- PHASE 4: START SYSTEM SIMULATION QUIZ ---
+        document.getElementById("startQuizBtn").addEventListener("click", () => {
+            initiateQuizSimulation();
+        });
+
+        function initiateQuizSimulation() {
+            currentQuestionIndex = 0;
+            selectedOptionIndex = null;
+            finalScore = 0;
+            studentAnswers = [];
+            
+            renderActiveQuestionNode();
+            showScreen("quiz");
+        }
+
+        // --- PHASE 5: ACTIVE RENDER & LOGIC ENGINE ---
+        function renderActiveQuestionNode() {
+            selectedOptionIndex = null;
+            const activeNode = quizQuestions[currentQuestionIndex];
+
+            // Counter Update
+            document.getElementById("questionCounter").innerText = `SOALAN ${currentQuestionIndex + 1} DARIPADA 10`;
+            const completionPercent = ((currentQuestionIndex + 1) * 10);
+            document.getElementById("progressPercent").innerText = `${completionPercent}% SYSTEM CLEAR`;
+            document.getElementById("quizProgressBar").style.width = `${completionPercent}%`;
+
+            // Render Text
+            document.getElementById("questionText").innerText = activeNode.question;
+
+            // Render Options
+            const container = document.getElementById("optionsContainer");
+            container.innerHTML = "";
+
+            activeNode.options.forEach((optText, index) => {
+                const optButton = document.createElement("button");
+                optButton.className = "w-full text-left px-5 py-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/90 hover:border-matrix-blue text-slate-200 transition-all duration-200 flex items-center justify-between text-xs md:text-sm group focus:outline-none";
+                optButton.onclick = () => selectOption(index);
+                
+                // Content structures
+                const labelSpan = document.createElement("span");
+                labelSpan.innerText = optText;
+
+                const indicator = document.createElement("span");
+                indicator.className = "w-5 h-5 rounded-full border border-slate-700 group-hover:border-matrix-blue flex items-center justify-center text-xs text-transparent transition-all";
+                indicator.innerHTML = "<i class='fa-solid fa-check text-[10px]'></i>";
+
+                optButton.appendChild(labelSpan);
+                optButton.appendChild(indicator);
+                container.appendChild(optButton);
+            });
+
+            // Adjust navigation Button text at Question 10 (Last Node)
+            const nextBtn = document.getElementById("nextQuestionBtn");
+            nextBtn.setAttribute("disabled", "true");
+            nextBtn.className = "px-8 py-3.5 bg-slate-800 text-slate-500 border border-slate-700/50 cursor-not-allowed font-cyber font-bold tracking-widest text-xs uppercase rounded-xl transition-all duration-300";
+            
+            if (currentQuestionIndex === 9) {
+                nextBtn.innerHTML = `Decrypt Final Score <i class="fa-solid fa-flag-checkered ml-2"></i>`;
+            } else {
+                nextBtn.innerHTML = `Next System Node <i class="fa-solid fa-arrow-right ml-2"></i>`;
+            }
+        }
+
+        function selectOption(index) {
+            selectedOptionIndex = index;
+            const container = document.getElementById("optionsContainer");
+            const buttons = container.getElementsByTagName("button");
+
+            // Loop to reset classes and assign active cyberpunk states
+            for (let i = 0; i < buttons.length; i++) {
+                const btn = buttons[i];
+                const indicator = btn.getElementsByTagName("span")[1];
+                
+                if (i === index) {
+                    btn.className = "w-full text-left px-5 py-4 rounded-xl border-2 border-matrix-blue bg-cyan-950/20 text-white transition-all duration-200 flex items-center justify-between text-xs md:text-sm shadow-md shadow-cyan-500/10 focus:outline-none";
+                    indicator.className = "w-5 h-5 rounded-full border-2 border-matrix-blue bg-matrix-blue flex items-center justify-center text-xs text-slate-950 font-bold";
+                } else {
+                    btn.className = "w-full text-left px-5 py-4 rounded-xl border border-slate-800 bg-slate-900/40 text-slate-400 transition-all duration-200 flex items-center justify-between text-xs md:text-sm group focus:outline-none";
+                    indicator.className = "w-5 h-5 rounded-full border border-slate-700 group-hover:border-matrix-blue flex items-center justify-center text-xs text-transparent transition-all";
+                }
+            }
+
+            // Enable navigation
+            const nextBtn = document.getElementById("nextQuestionBtn");
+            nextBtn.removeAttribute("disabled");
+            nextBtn.className = "px-8 py-3.5 bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 border border-transparent cursor-pointer font-cyber font-bold tracking-widest text-xs text-white uppercase rounded-xl transition-all duration-300 shadow-lg shadow-cyan-900/30 transform active:scale-95";
+        }
+
+        // Handle Next System Node Action
+        document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+            if (selectedOptionIndex === null) return;
+
+            // Record response
+            studentAnswers.push(selectedOptionIndex);
+            
+            // Check correct conditions
+            if (selectedOptionIndex === quizQuestions[currentQuestionIndex].correctIndex) {
+                finalScore++;
+            }
+
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                renderActiveQuestionNode();
+            } else {
+                // Simulation Terminated. Compile and Direct to Result Section
+                compileAndShowSimulationResult();
+            }
+        });
+
+        // --- PHASE 6: SIMULATION COMPLETE RESULTS CALIBRATION ---
+        function compileAndShowSimulationResult() {
+            showScreen("result");
+            
+            // Populate final details
+            document.getElementById("scoreTextBig").innerText = `${finalScore}/10`;
+            document.getElementById("resScoreBadge").innerText = `${finalScore * 10}% ACCURACY`;
+
+            // Calculate SVG Circle dashoffset
+            // Circumference of radius 68 is 2 * PI * 68 = 427.25
+            const totalCircumference = 427;
+            const scorePercentage = finalScore / 10;
+            const progressOffset = totalCircumference - (scorePercentage * totalCircumference);
+            
+            const progressCircle = document.getElementById("scoreProgressCircle");
+            progressCircle.style.strokeDashoffset = progressOffset;
+
+            // Date processing
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const dateStr = `${year}-${month}-${day}`;
+            document.getElementById("resCurrentDate").innerText = dateStr;
+
+            // Interface decision state mapping based on required Passmark 8/10
+            const iconContainer = document.getElementById("resultIconContainer");
+            const iconEl = document.getElementById("resultIcon");
+            const titleEl = document.getElementById("resultTitle");
+            const msgEl = document.getElementById("resultMessage");
+            const btnContainer = document.getElementById("resultBtnContainer");
+
+            if (finalScore >= 8) {
+                // LEVEL MET - UNLOCKED CERTIFICATE
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl mb-4 bg-green-950/40 border-2 border-matrix-green text-matrix-green shadow-lg shadow-green-500/20";
+                iconEl.className = "fa-solid fa-circle-check text-matrix-green";
+                titleEl.innerText = "MISSION COMPLETED!";
+                titleEl.className = "font-cyber text-2xl md:text-3xl font-black text-matrix-green neon-text-green uppercase tracking-tight";
+                msgEl.innerHTML = `Selamat, Hero! Anda mendapat markah <strong>${finalScore}/10</strong>. Anda telah membuktikan pemahaman yang sangat kukuh mengenai subtopik Kata Nama Bahasa Inggeris (Nouns). Sijil Digital anda sedia untuk dimuat turun.`;
+                
+                // Setup Trigger Buttons
+                btnContainer.innerHTML = `
+                    <button onclick="generateDigitalCertificate()" 
+                            class="w-full py-4 bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-cyber font-extrabold tracking-widest text-xs md:text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-pink-900/30 glow-hover uppercase">
+                        <i class="fa-solid fa-award mr-2"></i> JANA SIJIL SAYA / GENERATE MY CERTIFICATE
+                    </button>
+                    <button onclick="initiateQuizSimulation()" 
+                            class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 font-cyber font-bold tracking-widest text-xs uppercase rounded-xl transition-all duration-300">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Cuba Lagi / Retry Simulation
+                    </button>
+                `;
+            } else {
+                // LEVEL FAIL - RETRY PROTOCOLS
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl mb-4 bg-pink-950/40 border-2 border-matrix-pink text-matrix-pink shadow-lg shadow-pink-500/20";
+                iconEl.className = "fa-solid fa-circle-xmark text-matrix-pink animate-pulse";
+                titleEl.innerText = "MISI BELUM SELESAI!";
+                titleEl.className = "font-cyber text-2xl md:text-3xl font-black text-matrix-pink neon-text-pink uppercase tracking-tight";
+                msgEl.innerHTML = `Misi latihan memerlukan sekurang-kurangnya <strong>8/10 unit</strong> untuk kelayakan pencapaian. Markah semasa anda: <strong>${finalScore}/10</strong>. Sila kaji semula nota ringkas dan cuba sekali lagi!`;
+
+                // Setup Trigger Buttons
+                btnContainer.innerHTML = `
+                    <button onclick="initiateQuizSimulation()" 
+                            class="w-full py-4 bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white font-cyber font-extrabold tracking-widest text-xs md:text-sm rounded-xl transition-all duration-300 transform active:scale-95 shadow-lg shadow-cyan-900/30 glow-hover uppercase">
+                        <i class="fa-solid fa-arrow-rotate-left mr-2"></i> Cuba Lagi / Try Again
+                    </button>
+                    <button onclick="showScreen('instructions')" 
+                            class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 font-cyber font-bold tracking-widest text-xs uppercase rounded-xl transition-all duration-300">
+                        <i class="fa-solid fa-book-open mr-2"></i> Rujuk Nota / Review Codex Notes
+                    </button>
+                `;
+            }
+        }
+
+        // --- PHASE 7: E-CERTIFICATE SETUP & DIRECT PNG EXPORT ENGINE ---
+        function generateDigitalCertificate() {
+            showScreen("cert");
+
+            // Compile information structures
+            document.getElementById("certStudentName").innerText = agentName;
+            document.getElementById("certStudentClass").innerText = agentClass;
+            document.getElementById("certStudentScore").innerText = `${finalScore} / 10 COGNITIVE UNITS`;
+
+            // Date Formatting inside cert
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const dateStr = `${year}-${month}-${day}`;
+            document.getElementById("certDateString").innerText = dateStr;
+        }
+
+        // Attach Restart/Return functions to certificate screens
+        document.getElementById("certReturnToMenuBtn").addEventListener("click", () => {
+            showScreen("result");
+        });
+        document.getElementById("certRestartQuizBtn").addEventListener("click", () => {
+            initiateQuizSimulation();
+        });
+
+        // HTML2CANVAS export trigger with fully resolved CORS
+        document.getElementById("downloadCertBtn").addEventListener("click", () => {
+            const downloadBtn = document.getElementById("downloadCertBtn");
+            const originalText = downloadBtn.innerHTML;
+            
+            // UI state updating
+            downloadBtn.setAttribute("disabled", "true");
+            downloadBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> EXPORTING CREDENTIAL SECURE MATRIX FILE...`;
+
+            const targetElement = document.getElementById("achievementCertBlock");
+
+            // Optimized layout options for clean screenshots avoiding standard flex gaps
+            const options = {
+                scale: 2, // Retains high 2x resolution print outputs
+                useCORS: true,
+                backgroundColor: "#090f1d",
+                logging: false,
+                width: 800,
+                height: 560
+            };
+
+            html2canvas(targetElement, options).then(canvas => {
+                const imageBase64 = canvas.toDataURL("image/png");
+                
+                // Creation of trigger anchor for automatic downloads
+                const link = document.createElement("a");
+                link.download = `Nouns_Matrix_Cert_${agentName.replace(/\s+/g, '_')}.png`;
+                link.href = imageBase64;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Restore Button Text
+                downloadBtn.removeAttribute("disabled");
+                downloadBtn.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Muat Turun Berjaya! Download PNG Again`;
+                setTimeout(() => {
+                    downloadBtn.innerHTML = originalText;
+                }, 3000);
+            }).catch(err => {
+                console.error("Export operation failure: ", err);
+                downloadBtn.removeAttribute("disabled");
+                downloadBtn.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-2"></i> Export Error. Try Again`;
+                setTimeout(() => {
+                    downloadBtn.innerHTML = originalText;
+                }, 3000);
+            });
+        });
+
+    </script>
+</body>
+</html>
